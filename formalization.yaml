@@ -18,8 +18,9 @@ project:
     (doi:10.1002/jgt.3190170405); broader literature-wide priority beyond the cited benchmarks is
     unknown.
     The original C10 upper-bound proof combines: (1) two zero-density subcube obstruction lemmas
-    ruling out P5-dirty Q3-subcubes (O(1/n) density) and B5-dirty Q4-subcubes (O(1/(n-3)) density)
-    in any C10-free subgraph of Qn; (2) an exact integer Q4 flag-algebra / Kronecker SDP
+    bounding the fractions of P5-dirty Q3-subcubes by O(1/n) and B5-dirty Q4-subcubes by
+    O(1/(n-3)) in any C10-free subgraph of Qn, so their contributions enter the finite-dimensional
+    error terms and vanish in the limit; (2) an exact integer Q4 flag-algebra / Kronecker SDP
     certificate at scale S^2 = 65536 (DENOM = 6,291,456, TARGET_NUM = 1,698,693) with a rank-4
     Q1 -> Q2 block and a rank-7 Q2 -> Q3 block across all 6 Q2 isomorphism classes (765 clean
     extension rows), certified purely inside Lean's kernel via decide +kernel on zero-Mathlib
@@ -239,12 +240,13 @@ automation:
   methods:
     - method: agent
       tool_setup: >-
-        Agentic LLM workflows under supervision by Toru Tanaka materially contributed to
-        mathematical formulation (the P5-in-Q3 and B5-in-Q4 zero-density obstruction lemmas and
-        Q4 flag-algebra SDP synthesis), integer Kronecker certificate discovery, rounding, and
-        shard generation, Lean 4.35.0 formalization of all proof and certificate modules
-        (including Conder's 1993 C6-free lower bound), standalone Palomar Comparator packaging,
-        live bibliographic verification, and automated preflight auditing.
+        Agentic LLM workflows (OpenAI Codex, Google Gemini, and Anthropic Claude) under human
+        supervision by Toru Tanaka materially contributed to mathematical formulation (the
+        P5-in-Q3 and B5-in-Q4 zero-density obstruction lemmas and Q4 flag-algebra SDP synthesis),
+        integer Kronecker certificate discovery, rounding, and shard generation, Lean 4.35.0
+        formalization of all proof and certificate modules (including Conder's 1993 C6-free lower
+        bound), standalone Palomar Comparator packaging, live bibliographic verification, and
+        automated preflight auditing.
   notes: >-
     Toru Tanaka is the sole human author, responsible maintainer, and workflow supervisor; see
     README.md for the fuller narrative account of human and AI contributions. Lean's kernel
@@ -277,14 +279,13 @@ fidelity:
     master bound hypercube_c10_edge_density_exact; Main.lean simplifies the O(1/(n-3)) tail to
     the single explicit constant 123879 / (n - 3) in hypercube_c10_edge_density_le_exact_const.
 review:
-  status: agent-reviewed
-  reviewers:
-    - Automated statement fidelity, axiom, zero-_private Challenge, and Palomar Comparator verification
+  status: unreviewed
   notes: >-
-    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
-    the workflow as sole human author and responsible maintainer. Automated verification checks
-    Lean 4.35.0 kernel soundness, axiom hygiene, and Challenge/Solution agreement via Palomar
-    Comparator. A live Palomar Registry search confirmed no duplicate C10 Turán density
+    No independent human mathematical peer review has been performed; Toru Tanaka serves as sole
+    human author, responsible maintainer, and workflow supervisor without claiming independent
+    human peer verification. Only mechanical Lean 4.35.0 kernel compilation, axiom auditing,
+    zero-_private Challenge checking, and Palomar Comparator verification have been completed on
+    the formal proofs. A live Palomar Registry search confirmed no duplicate C10 Turán density
     formalization exists (the companion entry PALOMAR-2026-12-03-000065 proves strictly an upper
     bound on C6).
 alignment:
